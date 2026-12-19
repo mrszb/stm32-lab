@@ -1,0 +1,15 @@
+# Build output
+build/
+Debug/
+Release/
+target/
+*.elf
+*.bin
+*.hex
+*.map
+
+# IDE local state
+.settings/
+.metadata/
+.vscode/
+*.launch.bak

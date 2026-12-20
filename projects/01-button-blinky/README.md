@@ -20,11 +20,12 @@ that the main loop reads.
 | Folder                     | Toolchain                                  | Status   |
 |----------------------------|--------------------------------------------|----------|
 | [c-cubeide](c-cubeide/)    | STM32CubeIDE, Empty template, bare metal, no HAL | Original (2021) |
+| [c-cmake](c-cmake/)        | CMake + Ninja, CubeIDE's bundled GCC, bare metal, no HAL | Bugs below fixed |
 
 ## Known issues
 
-The original code has a few bugs that are left unchanged in `c-cubeide/`
-and will be fixed in the later implementations:
+The original code has a few bugs. They are left unchanged in `c-cubeide/`
+and fixed in [c-cmake](c-cmake/README.md#what-changed-from-c-cubeide):
 
 - Register structs are not `volatile`, so at `-O2` GCC can reorder the GPIO
   setup before the port clock is enabled.

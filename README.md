@@ -17,7 +17,8 @@ stm32-lab/
 ├── hardware/          Wiring diagrams, schematics, photos
 └── projects/
     └── 01-button-blinky/
-        └── c-cubeide/     Original STM32CubeIDE bare-metal project
+        ├── c-cubeide/     Original STM32CubeIDE bare-metal project
+        └── c-cmake/       Same firmware, CMake + Ninja build, bugs fixed
 ```
 
 Planned implementations per project:
@@ -25,7 +26,7 @@ Planned implementations per project:
 | Folder         | What it is                                         |
 |----------------|----------------------------------------------------|
 | `c-cubeide/`   | Original STM32CubeIDE project, kept as written     |
-| `c-cmake/`     | Same C code, built with CMake + arm-none-eabi-gcc  |
+| `c-cmake/`     | Same C code with bugs fixed, built with CMake + arm-none-eabi-gcc |
 | `rust-embassy/`| Rust rewrite using Embassy                         |
 
 ## Projects

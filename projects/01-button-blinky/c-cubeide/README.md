@@ -74,19 +74,25 @@ session before flashing from the script.
 The same steps as the script, as commands to paste into one PowerShell window.
 The quoting works in both Windows PowerShell 5.1 and PowerShell 7.
 
-**1. Set up paths.** The tool folders are the ones in STM32CubeIDE 2.3.0, so
-adjust them after a CubeIDE update. Set `$proj` to the folder you build: this
-repo folder, or a CubeIDE workspace project such as
-`C:\Users\mszab\STM32CubeIDE\workspace_2.3.0\bluepill_blinky`.
+**1. Set up paths.** Open PowerShell in this folder (`c-cubeide`) first.
+`$plug` is the only line you may need to change, if STM32CubeIDE is installed
+somewhere else. The compiler and programmer folders are found under it by
+name, so a CubeIDE update with newer plugin versions keeps working. To build a
+different copy, such as a project in your CubeIDE workspace, `cd` there first
+or set `$proj` to its folder.
 
 ```powershell
 $plug = "C:\ST\STM32CubeIDE_2.3.0\STM32CubeIDE\plugins"
-$gcc  = "$plug\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740\tools\bin"
-$prog = "$plug\com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.win32_2.2.600.202608181627\tools\bin\STM32_Programmer_CLI.exe"
-$proj = "C:\Users\mszab\projects\stm32-lab\projects\01-button-blinky\c-cubeide"
+$gcc  = (Get-ChildItem $plug -Directory -Filter "*.gnu-tools-for-stm32.*.win32_*" | Sort-Object Name | Select-Object -Last 1).FullName + "\tools\bin"
+$prog = (Get-ChildItem $plug -Directory -Filter "*.cubeprogrammer.win32_*" | Sort-Object Name | Select-Object -Last 1).FullName + "\tools\bin\STM32_Programmer_CLI.exe"
+$proj = (Get-Location).Path
 $out  = "$env:TEMP\blinky"
 New-Item -ItemType Directory -Force $out | Out-Null
+"gcc:  $gcc"; "prog: $prog"; "proj: $proj"
 ```
+
+The last line prints the three paths. Check that they point to real folders
+before going on.
 
 **2. Compile and link** (same flags as the CubeIDE Debug configuration). The
 first line deletes the old `.elf`, so a failed build can't leave an old one

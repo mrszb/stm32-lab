@@ -158,12 +158,97 @@ arm-none-eabi-gcc -mcpu=cortex-m3 -mthumb -O0 -g -specs=nano.specs -specs=nosys.
   -T STM32F103C8TX_FLASH.ld Src/*.c Startup/*.s -o button-blinky.elf
 ```
 
-## How SysTick_Handler gets called
+## How it boots
 
-Nothing registers it at run time. The vector table `g_pfnVectors` in the
-startup file has `.word SysTick_Handler` at entry 15, and the same file
-declares `SysTick_Handler` as a weak alias of `Default_Handler`. The normal
-definition in `main.c` overrides the weak one at link time, and the linker
-script places `.isr_vector` at the start of flash, where the CPU looks for it.
-The name must match exactly. A typo still builds, but the interrupt then lands
-in `Default_Handler`, an endless loop.
+Line numbers refer to `Startup/startup_stm32f103c8tx.s` (startup) and
+`STM32F103C8TX_FLASH.ld` (linker script).
+
+### 1. Where the CPU starts: BOOT pins and the flash alias
+
+The Cortex-M3 always starts by reading address `0x00000000`. The STM32F1 maps
+a memory onto that address according to the BOOT pins at reset:
+
+| BOOT1 | BOOT0 | Aliased at 0x00000000 | Use |
+|---|---|---|---|
+| x | 0 | Main flash (0x08000000) | Normal: runs this program |
+| 0 | 1 | System memory (ST ROM bootloader) | Flashing over UART |
+| 1 | 1 | SRAM (0x20000000) | Rarely used |
+
+With both jumpers on 0, address 0x00000000 shows the start of flash, so the
+CPU reads our vector table.
+
+### 2. The linker puts the vector table first in flash
+
+The linker script defines `FLASH` at `0x08000000` (64K) and `RAM` at
+`0x20000000` (20K) (ld:45-49). The first output section is `.isr_vector`
+(ld:56-60), and `KEEP(*(.isr_vector))` stops `--gc-sections` from throwing it
+away, since no code refers to it. `_estack` is set to the end of RAM,
+`0x20005000` (ld:39).
+
+### 3. The vector table: initial stack pointer, then the reset vector
+
+`g_pfnVectors` (startup:132) lives in section `.isr_vector` and is a plain
+list of 32-bit words:
+
+| Word | Address | Content | In this build |
+|---|---|---|---|
+| 0 | 0x08000000 | `_estack`, the initial stack pointer (startup:133) | `0x20005000` |
+| 1 | 0x08000004 | `Reset_Handler` (startup:134) | `0x08000465` |
+| 2–15 | ... | NMI, HardFault, ..., SVCall, PendSV, SysTick (startup:148) | |
+| 16–75 | ... | 60 peripheral interrupt slots (WWDG ... DMA2_Channel4_5); slots for peripherals this chip lacks are never used | |
+
+On reset the hardware loads SP from word 0 and jumps to the address in word 1.
+The low bit 1 in `0x08000465` marks Thumb code (the M3 runs only Thumb); the
+function itself is at `0x08000464`. You can check this with
+`arm-none-eabi-objdump -s -j .isr_vector build\button-blinky.elf`.
+
+### 4. Reset_Handler: from reset to main()
+
+`Reset_Handler` (startup:57) runs before any C code:
+
+1. **Set SP** to `_estack` (startup:58-59). The hardware already did this; it
+   is repeated for when Reset_Handler is entered by a debugger.
+2. **`bl SystemInit`** (startup:61). This project defines no `SystemInit`, and
+   it is only declared `.weak` (startup:423). For a call to an undefined weak
+   function the linker writes a `nop` instead, so nothing happens. (In HAL
+   projects `SystemInit` lives in `system_stm32f1xx.c`.)
+3. **Copy `.data`** (startup:64-78): initialised globals are stored in flash
+   at `_sidata` and copied to RAM between `_sdata` and `_edata`. The linker
+   script sets this up with `>RAM AT> FLASH` (ld:135-150): run address in RAM,
+   load address in flash. This project has 0 bytes of `.data`.
+4. **Zero `.bss`** (startup:81-92): RAM from `_sbss` to `_ebss` is cleared, so
+   globals without an initial value start at 0 as C requires.
+5. **`bl __libc_init_array`** (startup:96): runs C++ static constructors and
+   `__attribute__((constructor))` functions from `.preinit_array` and
+   `.init_array` (ld:105-121). There are none here.
+6. **`bl main`** (startup:99). If `main()` ever returned, the CPU would stop
+   in `LoopForever` (startup:101-102).
+
+### 5. Interrupt handlers: weak defaults, overridden by name
+
+Nothing registers handlers at run time. Every vector entry names a handler,
+and the startup file declares each one weak and aliases it to
+`Default_Handler`, an endless loop (startup:115-117). For SysTick:
+
+```
+.weak      SysTick_Handler                    (startup:243)
+.thumb_set SysTick_Handler, Default_Handler   (startup:244)
+```
+
+`main.c` defines a normal (strong) `void SysTick_Handler(void)`. At link time
+the strong definition wins, so its address goes into vector word 15. The name
+must match exactly. A typo still builds without error, but the interrupt then
+goes to `Default_Handler` and the program hangs there. In the debugger, a
+program stuck in `Infinite_Loop` usually means an unhandled interrupt or a
+HardFault.
+
+The vector table stays at 0x08000000. This code never changes `SCB->VTOR`.
+
+### 6. Clock
+
+There is no clock setup: no `SystemInit`, and `main.c` doesn't touch the PLL.
+The chip therefore runs on its internal 8 MHz HSI oscillator, the reset
+default, and the 8 MHz crystal on the board is unused. `init_systick()` leaves
+the SysTick clock source bit at 0, which selects AHB/8 = 1 MHz. With a reload
+value of 1000, SysTick fires about every 1 ms. Strictly it is every 1001
+ticks, because the counter counts from the reload value down to 0.

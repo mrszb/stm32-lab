@@ -12,7 +12,7 @@
  ******************************************************************************
  * @attention
  *
- * Copyright (c) ${year} STMicroelectronics.
+ * Copyright (c) 2026 STMicroelectronics.
  * All rights reserved.
  *
  * This software is licensed under terms that can be found in the LICENSE file
@@ -91,13 +91,15 @@ LoopFillZerobss:
   cmp r2, r4
   bcc FillZerobss
 
+
 /* Call static constructors */
   bl __libc_init_array
 /* Call the application's entry point.*/
+
   bl main
 
 LoopForever:
-    b LoopForever
+  b LoopForever
 
   .size Reset_Handler, .-Reset_Handler
 
@@ -122,9 +124,10 @@ Infinite_Loop:
 * 0x0000.0000.
 *
 ******************************************************************************/
+
+
   .section .isr_vector,"a",%progbits
   .type g_pfnVectors, %object
-  .size g_pfnVectors, .-g_pfnVectors
 
 g_pfnVectors:
   .word _estack
@@ -203,6 +206,7 @@ g_pfnVectors:
   .word	DMA2_Channel2_IRQHandler  			/* DMA2 Channel2 global interrupt                   */
   .word	DMA2_Channel3_IRQHandler  			/* DMA2 Channel3 global interrupt                   */
   .word	DMA2_Channel4_5_IRQHandler			/* DMA2 Channel4 and DMA2 Channel5 global interrupt */
+  .size g_pfnVectors, .-g_pfnVectors
 
 /*******************************************************************************
 *
@@ -418,4 +422,4 @@ g_pfnVectors:
 
 	.weak	SystemInit
 
-/************************ (C) COPYRIGHT STMicroelectonics *****END OF FILE****/
+/************************ (C) COPYRIGHT STMicroelectronics *****END OF FILE****/

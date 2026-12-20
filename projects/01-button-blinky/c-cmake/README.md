@@ -190,6 +190,20 @@ For the Release build it prints about `text 1024  data 0  bss 1688`. See the
 its addresses (0x08000000), `-v` reads it back to verify, and `-rst` resets
 the chip so it runs.
 
+## Verified on hardware
+
+Tested on a Blue Pill on 2026-12-20, with the button from PC15 to GND and
+no external pull-up resistor:
+
+| Build | Result |
+|---|---|
+| c-cubeide as written, -O0 | Button does nothing. ODR bit 31 leaves the pull-down on, so PC15 reads "pressed" all the time. Works only after an external pull-up is added |
+| c-cubeide with only the pull-up fixed (bit 15), -O2 | Board looks dead. GCC merges the CRH writes into one and puts it before the GPIOC clock enable, so the write is ignored and PC13–PC15 stay floating inputs |
+| c-cmake, -O2 (Release) | Each press toggles the LED |
+
+The original worked only because it was built at -O0, where GCC keeps
+statements in source order, and the board had an external pull-up.
+
 ## How it boots
 
 Exactly as described in the c-cubeide README, since the startup file and

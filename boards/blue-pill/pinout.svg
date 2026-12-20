@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="1040" viewBox="0 0 820 1040" role="img" aria-label="Blue Pill STM32F103C8T6 pinout, SWD header at the top, USB at the bottom">
+<title>Blue Pill (STM32F103C8T6) pinout</title>
+<style>.t{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:600}</style>
+<rect x="0.5" y="0.5" width="819" height="1039" rx="14" fill="#0f172a" stroke="#334155"/>
+<text class="t" x="410.0" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="#f8fafc">Blue Pill (STM32F103C8T6) pinout</text>
+<text class="t" x="410.0" y="64" text-anchor="middle" font-size="13" fill="#94a3b8">Top view, components up. SWD header at the top, USB at the bottom.</text>
+<rect x="300" y="110" width="220" height="806" rx="8" fill="#1d4ed8" stroke="#93c5fd" stroke-width="2"/>
+<rect x="322.0" y="120" width="176" height="34" rx="3" fill="#0f172a" stroke="#93c5fd"/>
+<rect x="337.0" y="130" width="14" height="14" fill="#fcd34d" stroke="#78350f"/>
+<text class="m" x="344.0" y="102" text-anchor="middle" font-size="12" fill="#9ca3af">GND</text>
+<rect x="381.0" y="130" width="14" height="14" fill="#fcd34d" stroke="#78350f"/>
+<text class="m" x="388.0" y="102" text-anchor="middle" font-size="12" fill="#e2e8f0">SWCLK</text>
+<rect x="425.0" y="130" width="14" height="14" fill="#fcd34d" stroke="#78350f"/>
+<text class="m" x="432.0" y="102" text-anchor="middle" font-size="12" fill="#e2e8f0">SWDIO</text>
+<rect x="469.0" y="130" width="14" height="14" fill="#fcd34d" stroke="#78350f"/>
+<text class="m" x="476.0" y="102" text-anchor="middle" font-size="12" fill="#fb923c">3.3V</text>
+<text class="t" x="532" y="128" font-size="12" fill="#94a3b8">SWD header</text>
+<text class="t" x="532" y="144" font-size="12" fill="#94a3b8">SWDIO = PA13, SWCLK = PA14</text>
+<rect x="362.0" y="448" width="96" height="96" rx="4" fill="#111827" stroke="#64748b" transform="rotate(45 410.0 496)"/>
+<text class="t" x="410.0" y="492" text-anchor="middle" font-size="11" fill="#cbd5e1">STM32</text>
+<text class="t" x="410.0" y="506" text-anchor="middle" font-size="11" fill="#cbd5e1">F103C8T6</text>
+<rect x="376.0" y="312" width="68" height="26" rx="13" fill="#cbd5e1" stroke="#64748b"/>
+<text class="t" x="410.0" y="329" text-anchor="middle" font-size="10" fill="#1e293b">8 MHz</text>
+<circle cx="460.0" cy="226" r="7" fill="#fbbf24" stroke="#78350f"/>
+<text class="t" x="448.0" y="230" text-anchor="end" font-size="11" fill="#fef3c7">PC13 LED</text>
+<rect x="346.0" y="648" width="68" height="92" rx="3" fill="#0f172a" stroke="#93c5fd"/>
+<rect x="354.0" y="656" width="16" height="16" fill="#fcd34d" stroke="#78350f"/>
+<rect x="354.0" y="684" width="16" height="16" fill="#fcd34d" stroke="#78350f"/>
+<rect x="354.0" y="712" width="16" height="16" fill="#fcd34d" stroke="#78350f"/>
+<rect x="350.0" y="680" width="24" height="52" rx="3" fill="#111827" fill-opacity="0.85" stroke="#fbbf24" stroke-width="1.5"/>
+<rect x="390.0" y="656" width="16" height="16" fill="#fcd34d" stroke="#78350f"/>
+<rect x="390.0" y="684" width="16" height="16" fill="#fcd34d" stroke="#78350f"/>
+<rect x="390.0" y="712" width="16" height="16" fill="#fcd34d" stroke="#78350f"/>
+<rect x="386.0" y="680" width="24" height="52" rx="3" fill="#111827" fill-opacity="0.85" stroke="#fbbf24" stroke-width="1.5"/>
+<text class="m" x="362.0" y="642" text-anchor="middle" font-size="11" fill="#e0e7ff">B0</text>
+<text class="m" x="398.0" y="642" text-anchor="middle" font-size="11" fill="#e0e7ff">B1</text>
+<text class="m" x="424.0" y="669" font-size="11" fill="#e0e7ff">1</text>
+<text class="m" x="424.0" y="725" font-size="11" fill="#e0e7ff">0</text>
+<text class="t" x="380.0" y="760" text-anchor="middle" font-size="11" fill="#e0e7ff">BOOT jumpers</text>
+<text class="t" x="380.0" y="774" text-anchor="middle" font-size="10" fill="#bfdbfe">caps on 0 = run flash</text>
+<rect x="440.0" y="662" width="40" height="40" rx="4" fill="#e5e7eb" stroke="#475569"/>
+<circle cx="460.0" cy="682" r="11" fill="#1f2937"/>
+<text class="t" x="460.0" y="720" text-anchor="middle" font-size="11" fill="#e0e7ff">RESET</text>
+<rect x="376.0" y="890" width="68" height="42" rx="6" fill="#cbd5e1" stroke="#475569"/>
+<text class="t" x="410.0" y="954" text-anchor="middle" font-size="13" fill="#e2e8f0">micro-USB (PA11 D−, PA12 D+)</text>
+<circle cx="322" cy="210" r="8" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/><circle cx="322" cy="210" r="3" fill="#0f172a"/>
+<line x1="292" y1="210" x2="314" y2="210" stroke="#64748b"/>
+<rect x="226" y="198" width="66" height="24" rx="12" fill="#475569"/>
+<text class="m" x="259.0" y="215" text-anchor="middle" font-size="13" fill="#f1f5f9">VB</text>
+<text class="t" x="216" y="215" text-anchor="end" font-size="13" fill="#cbd5e1">battery (VBAT)</text>
+<circle cx="498" cy="210" r="8" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/><circle cx="498" cy="210" r="3" fill="#0f172a"/>
+<line x1="506" y1="210" x2="528" y2="210" stroke="#64748b"/>
+<rect x="528" y="198" width="66" height="24" rx="12" fill="#fb923c"/>
+<text class="m" x="561.0" y="215" text-anchor="middle" font-size="13" fill="#1c1917">3.3V</text>
+<circle cx="322" cy="244" r="8" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/><circle cx="322" cy="244" r="3" fill="#0f172a"/>
+<line x1="292" y1="244" x2="314" y2="244" stroke="#64748b"/>
+<rect x="226" y="232" width="66" height="24" rx="12" fill="#fbbf24"/>
+<text class="m" x="259.0" y="249" text-anchor="middle" font-size="13" fill="#1c1917">PC13</text>
+<text class="t" x="216" y="249" text-anchor="end" font-size="13" fill="#fbbf24">LED (active low)</text>
+<circle cx="498" cy="244" r="8" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/><circle cx="498" cy="244" r="3" fill="#0f172a"/>
+<line x1="506" y1="244" x2="528" y2="244" stroke="#64748b"/>
+<rect x="528" y="232" width="66" height="24" rx="12" fill="#9ca3af"/>
+<text class="m" x="561.0" y="249" text-anchor="middle" font-size="13" fill="#111827">GND</text>
+<circle cx="322" cy="278" r="8" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/><circle cx="322" cy="278" r="3" fill="#0f172a"/>
+<line x1="292" y1="278" x2="314" y2="278" stroke="#64748b"/>
+<rect x="226" y="266" width="66" height="24" rx="12" fill="#fbbf24"/>
+<text class="m" x="259.0" y="283" text-anchor="middle" font-size="13" fill="#1c1917">PC14</text>
+<text class="t" x="216" y="283" text-anchor="end" font-size="13" fill="#fbbf24">scope debug pin</text>
+<circle cx="498" cy="278" r="8" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/><circle cx="498" cy="278" r="3" fill="#0f172a"/>
+<line x1="506" y1="278" x2="528" y2="278" stroke="#64748b"/>
+<rect x="528" y="266" width="66" height="24" rx="12" fill="#fb923c"/>
+<text class="m" x="561.0" y="283" text-anchor="middle" font-size="13" fill="#1c1917">5V</text>
+<circle cx="322" cy="312" r="8" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/><circle cx="322" cy="312" r="3" fill="#0f172a"/>
+<line x1="292" y1="312" x2="314" y2="312" stroke="#64748b"/>
+<rect x="226" y="300" width="66" height="24" rx="12" fill="#fbbf24"/>
+<text class="m" x="259.0" y="317" text-anchor="middle" font-size="13" fill="#1c1917">PC15</text>
+<text class="t" x="216" y="317" text-anchor="end" font-size="13" fill="#fbbf24">button to GND</text>
+<circle cx="498" cy="312" r="8" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/><circle cx="498" cy="312" r="3" fill="#0f172a"/>
+<line x1="506" y1="312" x2="528" y2="312" stroke="#64748b"/>
+<rect x="528" y="300" width="66" height="24" rx="12" fill="#334155"/>
+<text class="m" x="561.0" y="317" text-anchor="middle" font-size="13" fill="#e2e8f0">PB9</text>
+<circle cx="322" cy="346" r="8" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/><circle cx="322" cy="346" r="3" fill="#0f172a"/>
+<line x1="292" y1="346" x2="314" y2="346" stroke="#64748b"/>
+<rect x="226" y="334" width="66" height="24" rx="12" fill="#334155"/>
+<text class="m" x="259.0" y="351" text-anchor="middle" font-size="13" fill="#e2e8f0">PA0</text>
+<circle cx="498" cy="346" r="8" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/><circle cx="498" cy="346" r="3" fill="#0f172a"/>
+<line x1="506" y1="346" x2="528" y2="346" stroke="#64748b"/>
+<rect x="528" y="334" width="66" height="24" rx="12" fill="#334155"/>
+<text class="m" x="561.0" y="351" text-anchor="middle" font-size="13" fill="#e2e8f0">PB8</text>
+<circle cx="322" cy="380" r="8" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/><circle cx="322" cy="380" r="3" fill="#0f172a"/>
+<line x1="292" y1="380" x2="314" y2="380" stroke="#64748b"/>
+<rect x="226" y="368" width="66" height="24" rx="12" fill="#334155"/>
+<text class="m" x="259.0" y="385" text-anchor="middle" font-size="13" fill="#e2e8f0">PA1</text>
+<circle cx="498" cy="380" r="8" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/><circle cx="498" cy="380" r="3" fill="#0f172a"/>
+<line x1="506" y1="380" x2="528" y2="380" stroke="#64748b"/>
+<rect x="528" y="368" width="66" height="24" rx="12" fill="#334155"/>
+<text class="m" x="561.0" y="385" text-anchor="middle" font-size="13" fill="#e2e8f0">PB7</text>
+<circle cx="322" cy="414" r="8" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/><circle cx="322" cy="414" r="3" fill="#0f172a"/>
+<line x1="292" y1="414" x2="314" y2="414" stroke="#64748b"/>
+<rect x="226" y="402" width="66" height="24" rx="12" fill="#334155"/>
+<text class="m" x="259.0" y="419" text-anchor="middle" font-size="13" fill="#e2e8f0">PA2</text>
+<circle cx="498" cy="414" r="8" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/><circle cx="498" cy="414" r="3" fill="#0f172a"/>
+<line x1="506" y1="414" x2="528" y2="414" stroke="#64748b"/>
+<rect x="528" y="402" width="66" height="24" rx="12" fill="#334155"/>
+<text class="m" x="561.0" y="419" text-anchor="middle" font-size="13" fill="#e2e8f0">PB6</text>
+<circle cx="322" cy="448" r="8" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/><circle cx="322" cy="448" r="3" fill="#0f172a"/>
+<line x1="292" y1="448" x2="314" y2="448" stroke="#64748b"/>
+<rect x="226" y="436" width="66" height="24" rx="12" fill="#334155"/>
+<text class="m" x="259.0" y="453" text-anchor="middle" font-size="13" fill="#e2e8f0">PA3</text>
+<circle cx="498" cy="448" r="8" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/><circle cx="498" cy="448" r="3" fill="#0f172a"/>
+<line x1="506" y1="448" x2="528" y2="448" stroke="#64748b"/>
+<rect x="528" y="436" width="66" height="24" rx="12" fill="#334155"/>
+<text class="m" x="561.0" y="453" text-anchor="middle" font-size="13" fill="#e2e8f0">PB5</text>
+<circle cx="322" cy="482" r="8" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/><circle cx="322" cy="482" r="3" fill="#0f172a"/>
+<line x1="292" y1="482" x2="314" y2="482" stroke="#64748b"/>
+<rect x="226" y="470" width="66" height="24" rx="12" fill="#334155"/>
+<text class="m" x="259.0" y="487" text-anchor="middle" font-size="13" fill="#e2e8f0">PA4</text>
+<circle cx="498" cy="482" r="8" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/><circle cx="498" cy="482" r="3" fill="#0f172a"/>
+<line x1="506" y1="482" x2="528" y2="482" stroke="#64748b"/>
+<rect x="528" y="470" width="66" height="24" rx="12" fill="#f87171"/>
+<text class="m" x="561.0" y="487" text-anchor="middle" font-size="13" fill="#1c1917">PB4</text>
+<text class="t" x="604" y="487" text-anchor="start" font-size="13" fill="#f87171">NJTRST, remap first</text>
+<circle cx="322" cy="516" r="8" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/><circle cx="322" cy="516" r="3" fill="#0f172a"/>
+<line x1="292" y1="516" x2="314" y2="516" stroke="#64748b"/>
+<rect x="226" y="504" width="66" height="24" rx="12" fill="#334155"/>
+<text class="m" x="259.0" y="521" text-anchor="middle" font-size="13" fill="#e2e8f0">PA5</text>
+<circle cx="498" cy="516" r="8" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/><circle cx="498" cy="516" r="3" fill="#0f172a"/>
+<line x1="506" y1="516" x2="528" y2="516" stroke="#64748b"/>
+<rect x="528" y="504" width="66" height="24" rx="12" fill="#f87171"/>
+<text class="m" x="561.0" y="521" text-anchor="middle" font-size="13" fill="#1c1917">PB3</text>
+<text class="t" x="604" y="521" text-anchor="start" font-size="13" fill="#f87171">JTDO, remap first</text>
+<circle cx="322" cy="550" r="8" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/><circle cx="322" cy="550" r="3" fill="#0f172a"/>
+<line x1="292" y1="550" x2="314" y2="550" stroke="#64748b"/>
+<rect x="226" y="538" width="66" height="24" rx="12" fill="#334155"/>
+<text class="m" x="259.0" y="555" text-anchor="middle" font-size="13" fill="#e2e8f0">PA6</text>
+<circle cx="498" cy="550" r="8" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/><circle cx="498" cy="550" r="3" fill="#0f172a"/>
+<line x1="506" y1="550" x2="528" y2="550" stroke="#64748b"/>
+<rect x="528" y="538" width="66" height="24" rx="12" fill="#f87171"/>
+<text class="m" x="561.0" y="555" text-anchor="middle" font-size="13" fill="#1c1917">PA15</text>
+<text class="t" x="604" y="555" text-anchor="start" font-size="13" fill="#f87171">JTDI, remap first</text>
+<circle cx="322" cy="584" r="8" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/><circle cx="322" cy="584" r="3" fill="#0f172a"/>
+<line x1="292" y1="584" x2="314" y2="584" stroke="#64748b"/>
+<rect x="226" y="572" width="66" height="24" rx="12" fill="#334155"/>
+<text class="m" x="259.0" y="589" text-anchor="middle" font-size="13" fill="#e2e8f0">PA7</text>
+<circle cx="498" cy="584" r="8" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/><circle cx="498" cy="584" r="3" fill="#0f172a"/>
+<line x1="506" y1="584" x2="528" y2="584" stroke="#64748b"/>
+<rect x="528" y="572" width="66" height="24" rx="12" fill="#4ade80"/>
+<text class="m" x="561.0" y="589" text-anchor="middle" font-size="13" fill="#052e16">PA12</text>
+<text class="t" x="604" y="589" text-anchor="start" font-size="13" fill="#4ade80">USB D+</text>
+<circle cx="322" cy="618" r="8" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/><circle cx="322" cy="618" r="3" fill="#0f172a"/>
+<line x1="292" y1="618" x2="314" y2="618" stroke="#64748b"/>
+<rect x="226" y="606" width="66" height="24" rx="12" fill="#334155"/>
+<text class="m" x="259.0" y="623" text-anchor="middle" font-size="13" fill="#e2e8f0">PB0</text>
+<circle cx="498" cy="618" r="8" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/><circle cx="498" cy="618" r="3" fill="#0f172a"/>
+<line x1="506" y1="618" x2="528" y2="618" stroke="#64748b"/>
+<rect x="528" y="606" width="66" height="24" rx="12" fill="#4ade80"/>
+<text class="m" x="561.0" y="623" text-anchor="middle" font-size="13" fill="#052e16">PA11</text>
+<text class="t" x="604" y="623" text-anchor="start" font-size="13" fill="#4ade80">USB D−</text>
+<circle cx="322" cy="652" r="8" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/><circle cx="322" cy="652" r="3" fill="#0f172a"/>
+<line x1="292" y1="652" x2="314" y2="652" stroke="#64748b"/>
+<rect x="226" y="640" width="66" height="24" rx="12" fill="#334155"/>
+<text class="m" x="259.0" y="657" text-anchor="middle" font-size="13" fill="#e2e8f0">PB1</text>
+<circle cx="498" cy="652" r="8" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/><circle cx="498" cy="652" r="3" fill="#0f172a"/>
+<line x1="506" y1="652" x2="528" y2="652" stroke="#64748b"/>
+<rect x="528" y="640" width="66" height="24" rx="12" fill="#60a5fa"/>
+<text class="m" x="561.0" y="657" text-anchor="middle" font-size="13" fill="#0b1b33">PA10</text>
+<text class="t" x="604" y="657" text-anchor="start" font-size="13" fill="#60a5fa">UART1 RX</text>
+<circle cx="322" cy="686" r="8" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/><circle cx="322" cy="686" r="3" fill="#0f172a"/>
+<line x1="292" y1="686" x2="314" y2="686" stroke="#64748b"/>
+<rect x="226" y="674" width="66" height="24" rx="12" fill="#334155"/>
+<text class="m" x="259.0" y="691" text-anchor="middle" font-size="13" fill="#e2e8f0">PB10</text>
+<circle cx="498" cy="686" r="8" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/><circle cx="498" cy="686" r="3" fill="#0f172a"/>
+<line x1="506" y1="686" x2="528" y2="686" stroke="#64748b"/>
+<rect x="528" y="674" width="66" height="24" rx="12" fill="#60a5fa"/>
+<text class="m" x="561.0" y="691" text-anchor="middle" font-size="13" fill="#0b1b33">PA9</text>
+<text class="t" x="604" y="691" text-anchor="start" font-size="13" fill="#60a5fa">UART1 TX</text>
+<circle cx="322" cy="720" r="8" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/><circle cx="322" cy="720" r="3" fill="#0f172a"/>
+<line x1="292" y1="720" x2="314" y2="720" stroke="#64748b"/>
+<rect x="226" y="708" width="66" height="24" rx="12" fill="#334155"/>
+<text class="m" x="259.0" y="725" text-anchor="middle" font-size="13" fill="#e2e8f0">PB11</text>
+<circle cx="498" cy="720" r="8" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/><circle cx="498" cy="720" r="3" fill="#0f172a"/>
+<line x1="506" y1="720" x2="528" y2="720" stroke="#64748b"/>
+<rect x="528" y="708" width="66" height="24" rx="12" fill="#334155"/>
+<text class="m" x="561.0" y="725" text-anchor="middle" font-size="13" fill="#e2e8f0">PA8</text>
+<circle cx="322" cy="754" r="8" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/><circle cx="322" cy="754" r="3" fill="#0f172a"/>
+<line x1="292" y1="754" x2="314" y2="754" stroke="#64748b"/>
+<rect x="226" y="742" width="66" height="24" rx="12" fill="#475569"/>
+<text class="m" x="259.0" y="759" text-anchor="middle" font-size="13" fill="#f1f5f9">RESET</text>
+<text class="t" x="216" y="759" text-anchor="end" font-size="13" fill="#cbd5e1">NRST</text>
+<circle cx="498" cy="754" r="8" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/><circle cx="498" cy="754" r="3" fill="#0f172a"/>
+<line x1="506" y1="754" x2="528" y2="754" stroke="#64748b"/>
+<rect x="528" y="742" width="66" height="24" rx="12" fill="#334155"/>
+<text class="m" x="561.0" y="759" text-anchor="middle" font-size="13" fill="#e2e8f0">PB15</text>
+<circle cx="322" cy="788" r="8" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/><circle cx="322" cy="788" r="3" fill="#0f172a"/>
+<line x1="292" y1="788" x2="314" y2="788" stroke="#64748b"/>
+<rect x="226" y="776" width="66" height="24" rx="12" fill="#fb923c"/>
+<text class="m" x="259.0" y="793" text-anchor="middle" font-size="13" fill="#1c1917">3.3V</text>
+<circle cx="498" cy="788" r="8" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/><circle cx="498" cy="788" r="3" fill="#0f172a"/>
+<line x1="506" y1="788" x2="528" y2="788" stroke="#64748b"/>
+<rect x="528" y="776" width="66" height="24" rx="12" fill="#334155"/>
+<text class="m" x="561.0" y="793" text-anchor="middle" font-size="13" fill="#e2e8f0">PB14</text>
+<circle cx="322" cy="822" r="8" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/><circle cx="322" cy="822" r="3" fill="#0f172a"/>
+<line x1="292" y1="822" x2="314" y2="822" stroke="#64748b"/>
+<rect x="226" y="810" width="66" height="24" rx="12" fill="#9ca3af"/>
+<text class="m" x="259.0" y="827" text-anchor="middle" font-size="13" fill="#111827">GND</text>
+<circle cx="498" cy="822" r="8" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/><circle cx="498" cy="822" r="3" fill="#0f172a"/>
+<line x1="506" y1="822" x2="528" y2="822" stroke="#64748b"/>
+<rect x="528" y="810" width="66" height="24" rx="12" fill="#334155"/>
+<text class="m" x="561.0" y="827" text-anchor="middle" font-size="13" fill="#e2e8f0">PB13</text>
+<circle cx="322" cy="856" r="8" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/><circle cx="322" cy="856" r="3" fill="#0f172a"/>
+<line x1="292" y1="856" x2="314" y2="856" stroke="#64748b"/>
+<rect x="226" y="844" width="66" height="24" rx="12" fill="#9ca3af"/>
+<text class="m" x="259.0" y="861" text-anchor="middle" font-size="13" fill="#111827">GND</text>
+<circle cx="498" cy="856" r="8" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/><circle cx="498" cy="856" r="3" fill="#0f172a"/>
+<line x1="506" y1="856" x2="528" y2="856" stroke="#64748b"/>
+<rect x="528" y="844" width="66" height="24" rx="12" fill="#334155"/>
+<text class="m" x="561.0" y="861" text-anchor="middle" font-size="13" fill="#e2e8f0">PB12</text>
+<rect x="40" y="992" width="22" height="14" rx="7" fill="#fbbf24"/>
+<text class="t" x="68" y="1004" font-size="13" fill="#cbd5e1">button-blinky firmware</text>
+<rect x="252.4" y="992" width="22" height="14" rx="7" fill="#f87171"/>
+<text class="t" x="280.4" y="1004" font-size="13" fill="#cbd5e1">JTAG by default</text>
+<rect x="414.4" y="992" width="22" height="14" rx="7" fill="#4ade80"/>
+<text class="t" x="442.4" y="1004" font-size="13" fill="#cbd5e1">USB</text>
+<rect x="490.0" y="992" width="22" height="14" rx="7" fill="#60a5fa"/>
+<text class="t" x="518.0" y="1004" font-size="13" fill="#cbd5e1">UART1</text>
+<rect x="580.0" y="992" width="22" height="14" rx="7" fill="#fb923c"/>
+<text class="t" x="608.0" y="1004" font-size="13" fill="#cbd5e1">power</text>
+<rect x="670.0" y="992" width="22" height="14" rx="7" fill="#9ca3af"/>
+<text class="t" x="698.0" y="1004" font-size="13" fill="#cbd5e1">ground</text>
+</svg>

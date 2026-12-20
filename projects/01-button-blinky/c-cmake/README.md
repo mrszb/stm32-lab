@@ -159,9 +159,9 @@ To see every compiler command line, add `-v` to a build command.
 
 ## How the CMake build works
 
-This section is for readers who know the CubeIDE flow but not CMake. Line
-references are to `CMakeLists.txt` (lists), `cmake/arm-none-eabi.cmake`
-(toolchain) and `CMakePresets.json` (presets).
+This section is for readers who know the CubeIDE flow but not CMake. It
+quotes the three build files, `CMakeLists.txt`, `cmake/arm-none-eabi.cmake`
+(the toolchain file) and `CMakePresets.json`, with their line numbers.
 
 ### Why CMake instead of CubeIDE
 
@@ -185,8 +185,8 @@ another tool, and that tool runs the compiler.
 1. **Configure** (`cmake --preset release`) reads the toolchain file and
    `CMakeLists.txt`, checks that the compiler works, and writes
    `build/release/build.ninja`, plus `CMakeCache.txt` with every setting it
-   chose. You run this once, or again after editing a CMake file (the build
-   step also re-runs it by itself when a CMake file changes).
+   chose. You run this once. The build step re-runs it by itself when a
+   CMake file changes.
 2. **Build** (`cmake --build --preset release`) runs Ninja on those files.
    Ninja compiles only the sources that changed since the last build, then
    links.
@@ -195,102 +195,328 @@ The toolchain file is read only on the first configure of a build folder,
 and its result is stored in `CMakeCache.txt`. After changing the toolchain
 file, or `-DARM_TOOLCHAIN_DIR`, delete the build folder and configure again.
 
-To see the exact compiler and linker commands Ninja runs:
+To see the exact compiler and linker commands Ninja runs, add `-v`:
 
 ```powershell
 cmake --build --preset release -v
 ```
 
+For the Release build the compile command for `main.c` comes out as (paths
+shortened):
+
+```
+arm-none-eabi-gcc.exe -DSTM32 -DSTM32F1 -DSTM32F103C8Tx -I.../c-cmake/Inc
+  -mcpu=cortex-m3 -mthumb -mfloat-abi=soft -ffunction-sections -fdata-sections
+  -O2 -g -std=gnu11 -Wall -Wextra
+  -MD -MT CMakeFiles/button-blinky.dir/Src/main.c.obj -MF ...main.c.obj.d
+  -o CMakeFiles/button-blinky.dir/Src/main.c.obj -c .../c-cmake/Src/main.c
+```
+
+Every flag in it comes from one of the lines quoted below. `-MD -MT -MF` are
+added by CMake: they make GCC write a list of the headers each file
+includes, so that Ninja also recompiles when a header changes.
+
 ### The toolchain file: cross-compiling
 
 By default CMake builds programs for the computer it runs on. A toolchain
 file tells it the target is a different machine, which is called
-cross-compiling:
+cross-compiling.
 
-- `CMAKE_SYSTEM_NAME Generic` (toolchain:9) means "no operating system", that
-  is, bare metal. CMake then doesn't expect a Windows or Linux target, with
-  its `.exe` suffix and system libraries.
-- Environment variables `CFLAGS`, `ASMFLAGS` and `LDFLAGS` are cleared
-  (toolchain:12-17). CMake would otherwise add them to every command, and
-  they are usually set for a PC compiler.
-- Finding the compiler (toolchain:28-52): unless `ARM_TOOLCHAIN_DIR` is
-  given, it searches `C:/ST/STM32CubeIDE_*/STM32CubeIDE/plugins` for the
-  `gnu-tools-for-stm32...win32_*` plugin folder by wildcard, takes the newest,
-  and uses `arm-none-eabi-gcc`, `-objcopy` and `-size` from its `tools/bin`.
-  The same GCC compiles the assembly startup file, since GCC hands `.s`
-  files to the assembler. The wildcard means a CubeIDE update with a new
-  plugin version keeps working.
-- `CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY` (toolchain:56): on the first
-  configure CMake tests the compiler by building and linking a tiny program.
-  Without a linker script and startup code that link fails, and CMake would
-  report the compiler as broken. With this setting it only compiles the test
-  into a static library, which needs no linking.
-- CPU flags (toolchain:59-62), used for every file and for the link:
-  - `-mcpu=cortex-m3 -mthumb`: generate code for the Cortex-M3, which runs
-    only the Thumb instruction set
-  - `-mfloat-abi=soft`: no FPU, floating point is done in software
-  - `-ffunction-sections -fdata-sections`: put each function and each
-    variable in its own section, so that the linker can drop the unused ones
-  - `-x assembler-with-cpp` (assembly only): run the C preprocessor over
-    `.s` files, so they can use `#define` and `#include`
-  - `--specs=nano.specs`: link newlib-nano, the small C library
-  - `--specs=nosys.specs`: stub system calls (`_write`, `_sbrk` and so on)
-    that do nothing; `Src/syscalls.c` and `Src/sysmem.c` replace some of them
-  - `-Wl,--gc-sections`: the linker removes every section that nothing refers
-    to (`-Wl,` passes the option from gcc on to the linker)
-- Optimisation per build type (toolchain:67-70): Debug is `-O0 -g3`, the
-  same as CubeIDE's Debug configuration, and Release is `-O2 -g`. `-g` only
-  adds debug information to the `.elf`. None of it ends up in flash, so a
-  Release build can still be debugged.
-- Search modes (toolchain:73-75): `find_program()` looks on the PC, but
-  libraries and headers are never taken from the PC, only from the cross
-  toolchain.
+**No operating system** (toolchain lines 9-10):
+
+```cmake
+set(CMAKE_SYSTEM_NAME      Generic)
+set(CMAKE_SYSTEM_PROCESSOR arm)
+```
+
+`Generic` means bare metal. CMake then doesn't expect a Windows or Linux
+target, with its `.exe` suffix and system libraries.
+
+**Ignore the PC's flags** (lines 15-17):
+
+```cmake
+set(ENV{CFLAGS}   "")
+set(ENV{ASMFLAGS} "")
+set(ENV{LDFLAGS}  "")
+```
+
+CMake adds these environment variables to every command on the first
+configure. They are usually set for a PC compiler, and have no place in a
+firmware build.
+
+**Find the compiler** (lines 28-41, shortened):
+
+```cmake
+if(NOT ARM_TOOLCHAIN_DIR AND CMAKE_HOST_WIN32)
+    ...
+        set(_ide_glob "C:/ST/STM32CubeIDE_*")
+    ...
+    file(GLOB _gcc_dirs LIST_DIRECTORIES true
+        "${_ide_glob}/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.*.win32_*/tools/bin")
+    if(_gcc_dirs)
+        list(SORT _gcc_dirs)
+        list(GET _gcc_dirs -1 _gcc_dir)
+        set(ARM_TOOLCHAIN_DIR "${_gcc_dir}" CACHE PATH "Folder that holds arm-none-eabi-gcc")
+    endif()
+endif()
+```
+
+`file(GLOB ...)` lists the folders that match the wildcard, `list(SORT)` and
+`list(GET ... -1)` pick the last one, which is the newest plugin version. So a
+CubeIDE update with a new plugin version keeps working. `CACHE` stores the
+result in `CMakeCache.txt`. Without CubeIDE, `-DARM_TOOLCHAIN_DIR=...` or
+`arm-none-eabi-gcc` on the PATH is used instead.
+
+**Name the tools** (lines 49-52):
+
+```cmake
+set(CMAKE_C_COMPILER   "${_prefix}gcc${_exe}")
+set(CMAKE_ASM_COMPILER "${_prefix}gcc${_exe}")
+set(CMAKE_OBJCOPY      "${_prefix}objcopy${_exe}" CACHE FILEPATH "objcopy")
+set(CMAKE_SIZE         "${_prefix}size${_exe}"    CACHE FILEPATH "size")
+```
+
+`_prefix` is the folder plus `arm-none-eabi-`. GCC also compiles the
+assembly startup file: it hands `.s` files on to the assembler.
+
+**Don't link the compiler test** (line 56):
+
+```cmake
+set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
+```
+
+On the first configure CMake tests the compiler by building a tiny program.
+Without a linker script and startup code, linking that program fails, and
+CMake would report the compiler as broken. With this line it only compiles
+the test into a static library, which needs no linking.
+
+**CPU and library flags** (lines 59-62):
+
+```cmake
+set(_cpu "-mcpu=cortex-m3 -mthumb -mfloat-abi=soft")
+set(CMAKE_C_FLAGS_INIT   "${_cpu} -ffunction-sections -fdata-sections")
+set(CMAKE_ASM_FLAGS_INIT "${_cpu} -x assembler-with-cpp")
+set(CMAKE_EXE_LINKER_FLAGS_INIT "${_cpu} --specs=nano.specs --specs=nosys.specs -Wl,--gc-sections")
+```
+
+- `-mcpu=cortex-m3 -mthumb`: code for the Cortex-M3, which runs only the
+  Thumb instruction set
+- `-mfloat-abi=soft`: no FPU, floating point is done in software
+- `-ffunction-sections -fdata-sections`: put each function and each
+  variable in its own section, so that the linker can drop the unused ones
+- `-x assembler-with-cpp`: run the C preprocessor over `.s` files, so they
+  can use `#define` and `#include`
+- `--specs=nano.specs`: link newlib-nano, the small C library
+- `--specs=nosys.specs`: stub system calls (`_write`, `_sbrk` and so on) that
+  do nothing. `Src/syscalls.c` and `Src/sysmem.c` replace some of them
+- `-Wl,--gc-sections`: the linker removes every section that nothing refers
+  to. `-Wl,` passes an option from gcc on to the linker
+
+The `_INIT` variables are starting values: CMake copies them into
+`CMAKE_C_FLAGS` and the others on the first configure.
+
+**Optimisation per build type** (lines 67-70):
+
+```cmake
+set(CMAKE_C_FLAGS_DEBUG     "-O0 -g3" CACHE STRING "C flags, Debug")
+set(CMAKE_ASM_FLAGS_DEBUG   "-g3"     CACHE STRING "ASM flags, Debug")
+set(CMAKE_C_FLAGS_RELEASE   "-O2 -g"  CACHE STRING "C flags, Release")
+set(CMAKE_ASM_FLAGS_RELEASE "-g"      CACHE STRING "ASM flags, Release")
+```
+
+Debug is the same as CubeIDE's Debug configuration. `-g` only adds debug
+information to the `.elf`; none of it ends up in flash, so a Release build can
+still be debugged. These are set as cache entries rather than `_INIT` values
+because CMake appends its own `-O3` to `CMAKE_C_FLAGS_RELEASE_INIT`, and with
+GCC the last `-O` wins.
+
+**Where to search** (lines 73-75):
+
+```cmake
+set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
+set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
+```
+
+Programs such as STM32_Programmer_CLI are looked for on the PC. Libraries and
+headers are never taken from the PC, only from the cross toolchain.
 
 ### CMakeLists.txt, top to bottom
 
-- Lines 5-7: if no toolchain file was given, use ours. This has to happen
-  before `project()`.
-- Line 9: `project(button-blinky LANGUAGES C ASM)` names the project and
-  enables C and assembly. This is where CMake reads the toolchain file and
-  tests the compiler.
-- Lines 11-13: with no build type given, build Debug.
-- Lines 15-16: C11 with GNU extensions, compiled as `-std=gnu11`, as in
-  CubeIDE.
-- Lines 20-25: `add_executable` declares the program and its four source
-  files. CMake works out from the extension that `.s` is assembly.
-- Lines 26-29: name the output `button-blinky.elf`, and relink when the
-  linker script changes (CMake can't know that on its own, since the script
-  is not a source file).
-- Line 30: `-I Inc`, the include folder.
-- Lines 31-34: the defines `STM32 STM32F1 STM32F103C8Tx`, and `DEBUG` in
-  Debug builds only. `$<$<CONFIG:Debug>:DEBUG>` is a generator expression:
-  CMake fills it in per build type when it writes the build files.
-- Line 35: `-Wall -Wextra` warnings, for C files only.
-- Lines 36-40, link options:
-  - `-T STM32F103C8TX_FLASH.ld`: the linker script, which places the code in
-    flash at 0x08000000 and the variables in RAM at 0x20000000 (see How it
-    boots)
-  - `-Wl,-Map=...button-blinky.map`: write a map file, which lists every
-    section and symbol with its address and size. Use it to find out what
-    takes up flash
-  - `-Wl,--print-memory-usage`: print the FLASH and RAM usage table after
-    each link
-- Lines 43-48: after each link, run `arm-none-eabi-size` (the `text data bss`
-  line) and `objcopy` to write `.hex` and `.bin` copies, for tools that don't
-  take an `.elf`.
-- Lines 55-67: look for `STM32_Programmer_CLI`, first in CubeIDE's
-  `cubeprogrammer` plugin folder by the same kind of wildcard, then in a
-  standalone STM32CubeProgrammer install, then on the PATH.
-- Lines 69-80: if it was found, add a `flash` target. Building it first
-  builds `button-blinky` (`DEPENDS`), then runs
-  `STM32_Programmer_CLI -c port=SWD mode=UR -w button-blinky.elf -v -rst`.
-  `USES_TERMINAL` shows the programmer's progress output while it runs.
+**Default toolchain** (lines 5-7):
+
+```cmake
+if(NOT CMAKE_TOOLCHAIN_FILE)
+    set(CMAKE_TOOLCHAIN_FILE "${CMAKE_CURRENT_LIST_DIR}/cmake/arm-none-eabi.cmake")
+endif()
+```
+
+If no toolchain file was given, use ours. This must come before `project()`.
+
+**The project** (line 9):
+
+```cmake
+project(button-blinky LANGUAGES C ASM)
+```
+
+Names the project and enables C and assembly. This is the line where CMake
+reads the toolchain file and tests the compiler.
+
+**Build type and C standard** (lines 11-16):
+
+```cmake
+if(NOT CMAKE_BUILD_TYPE)
+    set(CMAKE_BUILD_TYPE Debug CACHE STRING "Debug or Release" FORCE)
+endif()
+
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_EXTENSIONS ON)          # gnu11, like CubeIDE
+```
+
+With no build type given, build Debug. Standard 11 with extensions becomes
+`-std=gnu11`.
+
+**The program and its sources** (lines 20-29):
+
+```cmake
+add_executable(button-blinky
+    Src/main.c
+    Src/syscalls.c
+    Src/sysmem.c
+    Startup/startup_stm32f103c8tx.s
+)
+set_target_properties(button-blinky PROPERTIES
+    SUFFIX ".elf"
+    LINK_DEPENDS "${LINKER_SCRIPT}"   # relink when the linker script changes
+)
+```
+
+A *target* is something CMake builds; here the firmware. CMake can tell from
+the extension that the `.s` file is assembly. The output is named
+`button-blinky.elf`. `LINK_DEPENDS` is needed because the linker script is
+not a source file, so CMake wouldn't otherwise know to relink when it
+changes.
+
+**Includes, defines, warnings** (lines 30-35):
+
+```cmake
+target_include_directories(button-blinky PRIVATE Inc)
+target_compile_definitions(button-blinky PRIVATE
+    STM32 STM32F1 STM32F103C8Tx
+    $<$<CONFIG:Debug>:DEBUG>
+)
+target_compile_options(button-blinky PRIVATE $<$<COMPILE_LANGUAGE:C>:-Wall -Wextra>)
+```
+
+These become `-IInc`, `-DSTM32 -DSTM32F1 -DSTM32F103C8Tx`, and `-Wall
+-Wextra`. The `$<...>` parts are generator expressions, filled in when the
+build files are written: `$<$<CONFIG:Debug>:DEBUG>` adds `-DDEBUG` only to
+Debug builds, and `$<$<COMPILE_LANGUAGE:C>:...>` keeps the warning flags off
+the assembly file. `PRIVATE` means the settings apply to this target only.
+
+**Link options** (lines 36-40):
+
+```cmake
+target_link_options(button-blinky PRIVATE
+    -T "${LINKER_SCRIPT}"
+    "-Wl,-Map=$<TARGET_FILE_DIR:button-blinky>/button-blinky.map"
+    -Wl,--print-memory-usage
+)
+```
+
+- `-T`: the linker script, which places the code in flash at 0x08000000 and
+  the variables in RAM at 0x20000000 (see How it boots)
+- `-Wl,-Map=`: write a map file next to the `.elf`. It lists every section
+  and symbol with its address and size: the place to look when you want to
+  know what takes up flash
+- `-Wl,--print-memory-usage`: print the FLASH and RAM usage after each link
+
+**After each link** (lines 43-48):
+
+```cmake
+add_custom_command(TARGET button-blinky POST_BUILD
+    COMMAND "${CMAKE_SIZE}" "$<TARGET_FILE:button-blinky>"
+    COMMAND "${CMAKE_OBJCOPY}" -O ihex   "$<TARGET_FILE:button-blinky>" "$<TARGET_FILE_DIR:button-blinky>/button-blinky.hex"
+    COMMAND "${CMAKE_OBJCOPY}" -O binary "$<TARGET_FILE:button-blinky>" "$<TARGET_FILE_DIR:button-blinky>/button-blinky.bin"
+    VERBATIM
+)
+```
+
+Prints the `text data bss` line, and writes `.hex` and `.bin` copies for
+tools that don't take an `.elf`. `$<TARGET_FILE:button-blinky>` is the full
+path of the `.elf`. `VERBATIM` makes CMake quote the arguments correctly for
+the shell.
+
+**Find the programmer** (lines 55-67, shortened):
+
+```cmake
+file(GLOB _prog_dirs LIST_DIRECTORIES true
+    "${_ide_glob}/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.*_*/tools/bin")
+list(SORT _prog_dirs ORDER DESCENDING)
+find_program(STM32_PROGRAMMER_CLI STM32_Programmer_CLI
+    HINTS ${_prog_dirs}
+    PATHS "C:/Program Files/STMicroelectronics/STM32Cube/STM32CubeProgrammer/bin"
+          "$ENV{HOME}/STMicroelectronics/STM32Cube/STM32CubeProgrammer/bin"
+)
+```
+
+The same wildcard idea as for GCC, then `find_program` tries the `HINTS`
+(CubeIDE's copy, newest first), the PATH, and then the `PATHS` (a standalone
+STM32CubeProgrammer install). The result is cached in
+`STM32_PROGRAMMER_CLI`.
+
+**The flash target** (lines 69-76):
+
+```cmake
+if(STM32_PROGRAMMER_CLI)
+    # mode=UR: connect under reset; -v: verify; -rst: reset so it runs.
+    add_custom_target(flash
+        COMMAND "${STM32_PROGRAMMER_CLI}" -c port=SWD mode=UR -w "$<TARGET_FILE:button-blinky>" -v -rst
+        DEPENDS button-blinky
+        USES_TERMINAL
+        VERBATIM
+    )
+```
+
+`add_custom_target` makes a target that runs a command instead of compiling.
+`DEPENDS button-blinky` builds the firmware first if a source changed.
+`USES_TERMINAL` shows the programmer's progress output while it runs.
 
 ### The presets
 
 `CMakePresets.json` saves typing. A configure preset is a named set of
-`cmake` options, and a build preset names a configure preset plus the
-targets to build.
+`cmake` options (lines 4-22):
+
+```json
+{
+  "name": "base",
+  "hidden": true,
+  "generator": "Ninja",
+  "binaryDir": "${sourceDir}/build/${presetName}",
+  "toolchainFile": "${sourceDir}/cmake/arm-none-eabi.cmake"
+},
+{
+  "name": "debug",
+  "displayName": "Debug (-O0 -g3)",
+  "inherits": "base",
+  "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+},
+```
+
+`base` is hidden (it can't be used on its own) and holds the shared
+settings. `debug` and `release` inherit them and add the build type. Each
+gets its own folder, `build/debug` and `build/release`, so switching between
+them doesn't rebuild everything.
+
+A build preset names a configure preset plus the targets to build (lines
+25-28):
+
+```json
+{ "name": "debug",   "configurePreset": "debug" },
+{ "name": "release", "configurePreset": "release" },
+{ "name": "flash-debug",   "configurePreset": "debug",   "targets": ["flash"] },
+{ "name": "flash-release", "configurePreset": "release", "targets": ["flash"] }
+```
 
 | Command | Does the same as |
 |---|---|
@@ -299,40 +525,35 @@ targets to build.
 | `cmake --build --preset debug` | `cmake --build build/debug` |
 | `cmake --build --preset flash-release` | `cmake --build build/release --target flash` |
 
-The shared settings are in the hidden `base` preset (presets:4-10), and
-`debug` and `release` inherit from it (presets:11-22). Each build type gets
-its own folder, so switching between them doesn't rebuild everything.
-
 ### Ninja or Makefiles
 
 Ninja and Make do the same job: run the compile and link commands in the
 right order, and only those whose inputs changed. Ninja starts faster and
-runs jobs in parallel by default, and it is the default in the presets
-(presets:7). To use Make instead, pass `-G "Unix Makefiles"` when
-configuring (see Without presets). Nothing in `CMakeLists.txt` depends on
-the choice.
+runs jobs in parallel by default, and the presets use it (`"generator":
+"Ninja"`). To use Make instead, pass `-G "Unix Makefiles"` when configuring
+(see Without presets). Nothing in `CMakeLists.txt` depends on the choice.
 
 ### CubeIDE settings and their CMake lines
 
 | CubeIDE setting (Project > Properties > C/C++ Build > Settings) | CMake |
 |---|---|
-| MCU: STM32F103C8Tx, Cortex-M3, Thumb, floating-point ABI soft | `-mcpu=cortex-m3 -mthumb -mfloat-abi=soft` (toolchain:59) |
-| Toolchain: GNU Tools for STM32 | the bundled GCC, found by wildcard (toolchain:28-52) |
-| Compiler > General: language standard gnu11 | `CMAKE_C_STANDARD 11` + `CMAKE_C_EXTENSIONS ON` (lists:15-16) |
-| Compiler > Debugging: -g3 | `CMAKE_C_FLAGS_DEBUG` (toolchain:67) |
-| Compiler > Optimization: -O0 (Debug), -Os (Release) | `-O0` (Debug), `-O2` (Release) (toolchain:67-70) |
-| Compiler > Optimization: place functions / data in their own sections | `-ffunction-sections -fdata-sections` (toolchain:60) |
-| Compiler > Preprocessor: STM32, STM32F1, STM32F103C8Tx, DEBUG | `target_compile_definitions` (lists:31-34) |
-| Compiler > Include paths: ../Inc | `target_include_directories` (lists:30) |
-| Compiler > Warnings: -Wall | `-Wall -Wextra` (lists:35) |
-| Assembler: -x assembler-with-cpp | `CMAKE_ASM_FLAGS_INIT` (toolchain:61) |
-| Linker > General: linker script STM32F103C8TX_FLASH.ld | `-T` (lists:37) |
-| Linker > General: discard unused sections | `-Wl,--gc-sections` (toolchain:62) |
-| Runtime library: reduced C (newlib-nano) | `--specs=nano.specs` (toolchain:62) |
-| System calls: minimal implementation | `--specs=nosys.specs` (toolchain:62) |
-| Map file | `-Wl,-Map=` (lists:38) |
-| Post-build outputs: size, Intel Hex, binary | `POST_BUILD` size and objcopy (lists:43-48) |
-| Run As > STM32 C/C++ Application | `flash` target (lists:69-80) |
+| MCU: STM32F103C8Tx, Cortex-M3, Thumb, floating-point ABI soft | `-mcpu=cortex-m3 -mthumb -mfloat-abi=soft` (toolchain 59) |
+| Toolchain: GNU Tools for STM32 | the bundled GCC, found by wildcard (toolchain 28-52) |
+| Compiler > General: language standard gnu11 | `CMAKE_C_STANDARD 11` + `CMAKE_C_EXTENSIONS ON` (CMakeLists 15-16) |
+| Compiler > Debugging: -g3 | `CMAKE_C_FLAGS_DEBUG "-O0 -g3"` (toolchain 67) |
+| Compiler > Optimization: -O0 (Debug), -Os (Release) | `-O0` (Debug), `-O2` (Release) (toolchain 67-70) |
+| Compiler > Optimization: place functions / data in their own sections | `-ffunction-sections -fdata-sections` (toolchain 60) |
+| Compiler > Preprocessor: STM32, STM32F1, STM32F103C8Tx, DEBUG | `target_compile_definitions` (CMakeLists 31-34) |
+| Compiler > Include paths: ../Inc | `target_include_directories` (CMakeLists 30) |
+| Compiler > Warnings: -Wall | `-Wall -Wextra` (CMakeLists 35) |
+| Assembler: -x assembler-with-cpp | `CMAKE_ASM_FLAGS_INIT` (toolchain 61) |
+| Linker > General: linker script STM32F103C8TX_FLASH.ld | `-T` (CMakeLists 37) |
+| Linker > General: discard unused sections | `-Wl,--gc-sections` (toolchain 62) |
+| Runtime library: reduced C (newlib-nano) | `--specs=nano.specs` (toolchain 62) |
+| System calls: minimal implementation | `--specs=nosys.specs` (toolchain 62) |
+| Map file | `-Wl,-Map=` (CMakeLists 38) |
+| Post-build outputs: size, Intel Hex, binary | `POST_BUILD` size and objcopy (CMakeLists 43-48) |
+| Run As > STM32 C/C++ Application | `flash` target (CMakeLists 69-80) |
 
 ## Step by step in PowerShell
 

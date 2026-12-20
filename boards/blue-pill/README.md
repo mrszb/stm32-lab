@@ -4,7 +4,8 @@
 - Flash 64 KB, RAM 20 KB
 - 8 MHz HSE crystal on PD0/PD1, 32.768 kHz LSE crystal on PC14/PC15
 - On-board LED on PC13, active low
-- SWD header: 3V3, SWDIO (PA13), SWCLK (PA14), GND
+- SWD header, left to right with the header at the top: GND, SWCLK (PA14),
+  SWDIO (PA13), 3.3V
 
 ## Pinout
 
@@ -45,8 +46,10 @@ Pins used by [01-button-blinky](../../projects/01-button-blinky/) are PC13
   pins after reset, so remap them (AFIO_MAPR SWJ_CFG) before using them as
   GPIO.
 - **USB:** PA11 (D−) and PA12 (D+) are wired to the micro-USB port.
-- **BOOT jumpers:** BOOT0 = 0 runs the program from flash, BOOT0 = 1 starts
-  the built-in bootloader. BOOT1 is PB2.
+- **BOOT jumpers:** a 2x3 header next to the RESET button, one column for
+  BOOT0 and one for BOOT1, with the 0 position toward the USB port. BOOT0 = 0
+  runs the program from flash, BOOT0 = 1 starts the built-in bootloader.
+  BOOT1 is PB2.
 - **Serial (UART1):** TX is PA9, RX is PA10.
 - **5V-tolerant pins:** most PB pins and PA8–PA15 accept 5V. PA0–PA7 and
   PB0–PB1 are 3.3V only, because they are the analog pins.

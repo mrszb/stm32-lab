@@ -5,12 +5,17 @@
 <text class="t" x="410.0" y="40" text-anchor="middle" font-size="22" font-weight="700" fill="#f8fafc">Blue Pill (STM32F103C8T6) pinout</text>
 <text class="t" x="410.0" y="64" text-anchor="middle" font-size="13" fill="#94a3b8">Top view, components up. SWD header at the top, USB at the bottom.</text>
 <rect x="300" y="110" width="220" height="806" rx="8" fill="#1d4ed8" stroke="#93c5fd" stroke-width="2"/>
-<text class="t" x="410.0" y="96" text-anchor="middle" font-size="13" fill="#e2e8f0">SWD: 3.3V · SWDIO (PA13) · SWCLK (PA14) · GND</text>
-<rect x="348.0" y="120" width="124" height="34" rx="3" fill="#0f172a" stroke="#93c5fd"/>
-<rect x="356.5" y="130" width="14" height="14" fill="#fcd34d" stroke="#78350f"/>
-<rect x="387.5" y="130" width="14" height="14" fill="#fcd34d" stroke="#78350f"/>
-<rect x="418.5" y="130" width="14" height="14" fill="#fcd34d" stroke="#78350f"/>
-<rect x="449.5" y="130" width="14" height="14" fill="#fcd34d" stroke="#78350f"/>
+<rect x="322.0" y="120" width="176" height="34" rx="3" fill="#0f172a" stroke="#93c5fd"/>
+<rect x="337.0" y="130" width="14" height="14" fill="#fcd34d" stroke="#78350f"/>
+<text class="m" x="344.0" y="102" text-anchor="middle" font-size="12" fill="#9ca3af">GND</text>
+<rect x="381.0" y="130" width="14" height="14" fill="#fcd34d" stroke="#78350f"/>
+<text class="m" x="388.0" y="102" text-anchor="middle" font-size="12" fill="#e2e8f0">SWCLK</text>
+<rect x="425.0" y="130" width="14" height="14" fill="#fcd34d" stroke="#78350f"/>
+<text class="m" x="432.0" y="102" text-anchor="middle" font-size="12" fill="#e2e8f0">SWDIO</text>
+<rect x="469.0" y="130" width="14" height="14" fill="#fcd34d" stroke="#78350f"/>
+<text class="m" x="476.0" y="102" text-anchor="middle" font-size="12" fill="#fb923c">3.3V</text>
+<text class="t" x="532" y="128" font-size="12" fill="#94a3b8">SWD header</text>
+<text class="t" x="532" y="144" font-size="12" fill="#94a3b8">SWDIO = PA13, SWCLK = PA14</text>
 <rect x="362.0" y="448" width="96" height="96" rx="4" fill="#111827" stroke="#64748b" transform="rotate(45 410.0 496)"/>
 <text class="t" x="410.0" y="492" text-anchor="middle" font-size="11" fill="#cbd5e1">STM32</text>
 <text class="t" x="410.0" y="506" text-anchor="middle" font-size="11" fill="#cbd5e1">F103C8T6</text>
@@ -18,17 +23,24 @@
 <text class="t" x="410.0" y="329" text-anchor="middle" font-size="10" fill="#1e293b">8 MHz</text>
 <circle cx="460.0" cy="226" r="7" fill="#fbbf24" stroke="#78350f"/>
 <text class="t" x="448.0" y="230" text-anchor="end" font-size="11" fill="#fef3c7">PC13 LED</text>
-<text class="t" x="410.0" y="676" text-anchor="middle" font-size="11" fill="#e0e7ff">BOOT0  BOOT1</text>
-<rect x="376.0" y="686" width="10" height="10" fill="#fcd34d" stroke="#78350f"/>
-<rect x="376.0" y="700" width="10" height="10" fill="#fcd34d" stroke="#78350f"/>
-<rect x="376.0" y="714" width="10" height="10" fill="#fcd34d" stroke="#78350f"/>
-<rect x="373.0" y="683" width="16" height="30" rx="2" fill="#facc15" fill-opacity="0.25" stroke="#facc15"/>
-<rect x="420.0" y="686" width="10" height="10" fill="#fcd34d" stroke="#78350f"/>
-<rect x="420.0" y="700" width="10" height="10" fill="#fcd34d" stroke="#78350f"/>
-<rect x="420.0" y="714" width="10" height="10" fill="#fcd34d" stroke="#78350f"/>
-<rect x="417.0" y="683" width="16" height="30" rx="2" fill="#facc15" fill-opacity="0.25" stroke="#facc15"/>
-<circle cx="410.0" cy="756" r="11" fill="#e5e7eb" stroke="#475569"/>
-<text class="t" x="410.0" y="782" text-anchor="middle" font-size="11" fill="#e0e7ff">RESET</text>
+<rect x="346.0" y="648" width="68" height="92" rx="3" fill="#0f172a" stroke="#93c5fd"/>
+<rect x="354.0" y="656" width="16" height="16" fill="#fcd34d" stroke="#78350f"/>
+<rect x="354.0" y="684" width="16" height="16" fill="#fcd34d" stroke="#78350f"/>
+<rect x="354.0" y="712" width="16" height="16" fill="#fcd34d" stroke="#78350f"/>
+<rect x="350.0" y="680" width="24" height="52" rx="3" fill="#111827" fill-opacity="0.85" stroke="#fbbf24" stroke-width="1.5"/>
+<rect x="390.0" y="656" width="16" height="16" fill="#fcd34d" stroke="#78350f"/>
+<rect x="390.0" y="684" width="16" height="16" fill="#fcd34d" stroke="#78350f"/>
+<rect x="390.0" y="712" width="16" height="16" fill="#fcd34d" stroke="#78350f"/>
+<rect x="386.0" y="680" width="24" height="52" rx="3" fill="#111827" fill-opacity="0.85" stroke="#fbbf24" stroke-width="1.5"/>
+<text class="m" x="362.0" y="642" text-anchor="middle" font-size="11" fill="#e0e7ff">B0</text>
+<text class="m" x="398.0" y="642" text-anchor="middle" font-size="11" fill="#e0e7ff">B1</text>
+<text class="m" x="424.0" y="669" font-size="11" fill="#e0e7ff">1</text>
+<text class="m" x="424.0" y="725" font-size="11" fill="#e0e7ff">0</text>
+<text class="t" x="380.0" y="760" text-anchor="middle" font-size="11" fill="#e0e7ff">BOOT jumpers</text>
+<text class="t" x="380.0" y="774" text-anchor="middle" font-size="10" fill="#bfdbfe">caps on 0 = run flash</text>
+<rect x="440.0" y="662" width="40" height="40" rx="4" fill="#e5e7eb" stroke="#475569"/>
+<circle cx="460.0" cy="682" r="11" fill="#1f2937"/>
+<text class="t" x="460.0" y="720" text-anchor="middle" font-size="11" fill="#e0e7ff">RESET</text>
 <rect x="376.0" y="890" width="68" height="42" rx="6" fill="#cbd5e1" stroke="#475569"/>
 <text class="t" x="410.0" y="954" text-anchor="middle" font-size="13" fill="#e2e8f0">micro-USB (PA11 D−, PA12 D+)</text>
 <circle cx="322" cy="210" r="8" fill="#fcd34d" stroke="#78350f" stroke-width="1.5"/><circle cx="322" cy="210" r="3" fill="#0f172a"/>

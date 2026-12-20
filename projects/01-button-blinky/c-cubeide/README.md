@@ -4,9 +4,14 @@ The original 2021 bare-metal button blinky for the Blue Pill (STM32F103C8),
 created in STM32CubeIDE with the "Empty" template: no HAL, no CubeMX `.ioc`.
 Register access goes through hand-written structs in `Src/main.c`.
 
-- LED: on-board LED on PC13
-- Button: PC15 (the code enables the internal pull-down, so wire the button to 3.3 V)
-- SysTick runs at 1 ms and drives the button debounce and the blink timing
+It does not blink on its own. Each debounced button press toggles the LED.
+
+- LED: on-board LED on PC13, toggled on every button-down event
+- Button: PC15, input with internal pull, read as pressed when the pin is low.
+  The line meant to choose pull-up (`GPIOC->ODR |= 0x80000000`) sets bit 31,
+  which does nothing, so the pin actually has the pull-down enabled.
+- PC14: toggles every 1 ms, a debug signal for the scope
+- SysTick runs at 1 ms and samples the button for the debounce
 
 ## What changed for STM32CubeIDE 2.x
 
@@ -43,7 +48,7 @@ with STM32CubeIDE, so nothing else needs to be installed. It finds them under
 
 That compiles with the same flags as the CubeIDE Debug configuration into
 `build\button-blinky.elf`, prints the size (about 1.3 KB flash), then flashes
-it over SWD, verifies it and resets the chip so the blinky starts.
+it over SWD, verifies it and resets the chip so the firmware starts.
 
 Other options:
 
@@ -64,15 +69,57 @@ Set-ExecutionPolicy -Scope Process Bypass
 Only one program can use the ST-Link at a time, so stop any CubeIDE debug
 session before flashing from the script.
 
-What the flash step runs:
+## Step by step in PowerShell
 
+The same steps as the script, as commands to paste into one PowerShell window.
+The quoting works in both Windows PowerShell 5.1 and PowerShell 7.
+
+**1. Set up paths.** The tool folders are the ones in STM32CubeIDE 2.3.0, so
+adjust them after a CubeIDE update. Set `$proj` to the folder you build: this
+repo folder, or a CubeIDE workspace project such as
+`C:\Users\mszab\STM32CubeIDE\workspace_2.3.0\bluepill_blinky`.
+
+```powershell
+$plug = "C:\ST\STM32CubeIDE_2.3.0\STM32CubeIDE\plugins"
+$gcc  = "$plug\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740\tools\bin"
+$prog = "$plug\com.st.stm32cube.ide.mcu.externaltools.cubeprogrammer.win32_2.2.600.202608181627\tools\bin\STM32_Programmer_CLI.exe"
+$proj = "C:\Users\mszab\projects\stm32-lab\projects\01-button-blinky\c-cubeide"
+$out  = "$env:TEMP\blinky"
+New-Item -ItemType Directory -Force $out | Out-Null
 ```
-STM32_Programmer_CLI -c port=SWD mode=UR -w build\button-blinky.elf -v -rst
+
+**2. Compile, link and show the size** (same flags as the CubeIDE Debug
+configuration):
+
+```powershell
+& "$gcc\arm-none-eabi-gcc.exe" -mcpu=cortex-m3 -mthumb -mfloat-abi=soft -std=gnu11 -O0 -g3 `
+  -DDEBUG -DSTM32 -DSTM32F1 -DSTM32F103C8Tx -I"$proj\Inc" -Wall `
+  -ffunction-sections -fdata-sections --specs=nano.specs --specs=nosys.specs `
+  "-Wl,--gc-sections" "-Wl,-Map=$out\bluepill_blinky.map" -T "$proj\STM32F103C8TX_FLASH.ld" `
+  "$proj\Src\main.c" "$proj\Src\syscalls.c" "$proj\Src\sysmem.c" "$proj\Startup\startup_stm32f103c8tx.s" `
+  -o "$out\bluepill_blinky.elf"
+& "$gcc\arm-none-eabi-size.exe" "$out\bluepill_blinky.elf"
+```
+
+**3. Check the ST-Link, then flash, verify and reset:**
+
+```powershell
+& $prog -l stlink
+& $prog -c port=SWD mode=UR -w "$out\bluepill_blinky.elf" -v -rst
 ```
 
 `mode=UR` connects while the chip is held in reset (works even if the running
 firmware has disabled the SWD pins), `-w` writes the ELF to its addresses
-(0x08000000), `-v` verifies, and `-rst` resets the chip so it runs.
+(0x08000000), `-v` reads it back to verify, and `-rst` resets the chip so it
+runs.
+
+**4. Erase the whole flash** (optional). Use this to prove that a new build
+really gets written: after the erase and reset the chip runs nothing, so the
+button no longer toggles the LED. Run step 3 again and the button works again.
+
+```powershell
+& $prog -c port=SWD mode=UR -e all -rst
+```
 
 ## Build and flash from STM32CubeIDE
 

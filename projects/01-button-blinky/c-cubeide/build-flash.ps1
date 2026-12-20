@@ -33,6 +33,7 @@ $proj = $PSScriptRoot
 $out  = Join-Path $proj "build"
 $elf  = Join-Path $out "button-blinky.elf"
 New-Item -ItemType Directory -Force $out | Out-Null
+Remove-Item $elf -ErrorAction SilentlyContinue   # never flash a stale build
 
 # 1. Compile + link (same flags as the CubeIDE Debug configuration)
 & "$gcc\arm-none-eabi-gcc.exe" -mcpu=cortex-m3 -mthumb -mfloat-abi=soft -std=gnu11 -O0 -g3 `

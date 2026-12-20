@@ -88,20 +88,38 @@ $out  = "$env:TEMP\blinky"
 New-Item -ItemType Directory -Force $out | Out-Null
 ```
 
-**2. Compile, link and show the size** (same flags as the CubeIDE Debug
-configuration):
+**2. Compile and link** (same flags as the CubeIDE Debug configuration). The
+first line deletes the old `.elf`, so a failed build can't leave an old one
+behind for step 4 to flash.
 
 ```powershell
+Remove-Item "$out\*.elf" -ErrorAction SilentlyContinue
 & "$gcc\arm-none-eabi-gcc.exe" -mcpu=cortex-m3 -mthumb -mfloat-abi=soft -std=gnu11 -O0 -g3 `
   -DDEBUG -DSTM32 -DSTM32F1 -DSTM32F103C8Tx -I"$proj\Inc" -Wall `
   -ffunction-sections -fdata-sections --specs=nano.specs --specs=nosys.specs `
   "-Wl,--gc-sections" "-Wl,-Map=$out\bluepill_blinky.map" -T "$proj\STM32F103C8TX_FLASH.ld" `
   "$proj\Src\main.c" "$proj\Src\syscalls.c" "$proj\Src\sysmem.c" "$proj\Startup\startup_stm32f103c8tx.s" `
   -o "$out\bluepill_blinky.elf"
+```
+
+**3. Check the size:**
+
+```powershell
 & "$gcc\arm-none-eabi-size.exe" "$out\bluepill_blinky.elf"
 ```
 
-**3. Check the ST-Link, then flash, verify and reset:**
+If this says the file doesn't exist, step 2 failed: scroll up for the error.
+For this project it prints about `text 1312  data 0  bss 1688`:
+
+- `text`: code, constants and the vector table, all in flash (64 KB available)
+- `data`: initialised global variables. They take flash for their start values
+  and the same amount of RAM, and the startup code copies them across
+- `bss`: RAM that the startup code zeroes. Here it is mostly the 0x200 heap and
+  0x400 stack that the linker script reserves, plus the button queues
+
+Flash used is `text + data`, and RAM used is `data + bss` (20 KB available).
+
+**4. Check the ST-Link, then flash, verify and reset:**
 
 ```powershell
 & $prog -l stlink
@@ -113,9 +131,9 @@ firmware has disabled the SWD pins), `-w` writes the ELF to its addresses
 (0x08000000), `-v` reads it back to verify, and `-rst` resets the chip so it
 runs.
 
-**4. Erase the whole flash** (optional). Use this to prove that a new build
+**5. Erase the whole flash** (optional). Use this to prove that a new build
 really gets written: after the erase and reset the chip runs nothing, so the
-button no longer toggles the LED. Run step 3 again and the button works again.
+button no longer toggles the LED. Run step 4 again and the button works again.
 
 ```powershell
 & $prog -c port=SWD mode=UR -e all -rst

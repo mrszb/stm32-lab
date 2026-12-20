@@ -9,6 +9,13 @@
 set(CMAKE_SYSTEM_NAME      Generic)
 set(CMAKE_SYSTEM_PROCESSOR arm)
 
+# CMake adds the CFLAGS, ASMFLAGS and LDFLAGS environment variables to the
+# flags on the first configure. Those are usually meant for a host compiler
+# (a -L to a host library folder, say), so ignore them for this cross build.
+set(ENV{CFLAGS}   "")
+set(ENV{ASMFLAGS} "")
+set(ENV{LDFLAGS}  "")
+
 # Re-run in try_compile projects with the same settings.
 list(APPEND CMAKE_TRY_COMPILE_PLATFORM_VARIABLES ARM_TOOLCHAIN_DIR STM32CUBEIDE_DIR)
 

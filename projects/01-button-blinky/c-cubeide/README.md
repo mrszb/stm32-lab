@@ -163,6 +163,11 @@ arm-none-eabi-gcc -mcpu=cortex-m3 -mthumb -O0 -g -specs=nano.specs -specs=nosys.
 Line numbers refer to `Startup/startup_stm32f103c8tx.s` (startup) and
 `STM32F103C8TX_FLASH.ld` (linker script).
 
+For how the ST-Link programs and debugs the chip over SWD, the ROM
+bootloader, option bytes, and further reading, see
+[Programming and debugging](../../../boards/blue-pill/README.md#programming-and-debugging-st-link--swd)
+in the board README.
+
 ### 1. Where the CPU starts: BOOT pins and the flash alias
 
 The Cortex-M3 always starts by reading address `0x00000000`. The STM32F1 maps

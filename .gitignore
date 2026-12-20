@@ -12,4 +12,6 @@ target/
 .settings/
 .metadata/
 .vscode/
+# ...except the shared VS Code setup of the Rust project
+!projects/01-button-blinky/rust-embassy/.vscode/
 *.launch.bak

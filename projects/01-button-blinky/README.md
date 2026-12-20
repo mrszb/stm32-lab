@@ -21,6 +21,7 @@ that the main loop reads.
 |----------------------------|--------------------------------------------|----------|
 | [c-cubeide](c-cubeide/)    | STM32CubeIDE, Empty template, bare metal, no HAL | Original (2021) |
 | [c-cmake](c-cmake/)        | CMake + Ninja, CubeIDE's bundled GCC, bare metal, no HAL | Bugs below fixed |
+| [rust-embassy](rust-embassy/) | Rust + Embassy (async HAL), cargo and probe-rs, VS Code | Same behaviour, EXTI + timer debounce |
 
 ## Known issues
 

@@ -1,0 +1,68 @@
+{
+    // Run and Debug (F5), with the probe-rs Debugger extension.
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "probe-rs: debug build",
+            "type": "probe-rs-debug",
+            // Full path, so it works even when VS Code was started before
+            // probe-rs was added to the PATH.
+            "runtimeExecutable": "${env:USERPROFILE}\\.cargo\\bin\\probe-rs.exe",
+            "request": "launch",
+            "preLaunchTask": "build (debug)",
+            "cwd": "${workspaceFolder}",
+            "chip": "STM32F103C8",
+            "flashingConfig": {
+                "flashingEnabled": true,
+                "haltAfterReset": false
+            },
+            "coreConfigs": [
+                {
+                    "coreIndex": 0,
+                    "programBinary": "${workspaceFolder}/target/thumbv7m-none-eabi/debug/button-blinky",
+                    // Show the defmt log in the Debug Console.
+                    "rttEnabled": true
+                }
+            ]
+        },
+        {
+            "name": "probe-rs: release build",
+            "type": "probe-rs-debug",
+            // Full path, so it works even when VS Code was started before
+            // probe-rs was added to the PATH.
+            "runtimeExecutable": "${env:USERPROFILE}\\.cargo\\bin\\probe-rs.exe",
+            "request": "launch",
+            "preLaunchTask": "build (release)",
+            "cwd": "${workspaceFolder}",
+            "chip": "STM32F103C8",
+            "flashingConfig": {
+                "flashingEnabled": true,
+                "haltAfterReset": false
+            },
+            "coreConfigs": [
+                {
+                    "coreIndex": 0,
+                    "programBinary": "${workspaceFolder}/target/thumbv7m-none-eabi/release/button-blinky",
+                    "rttEnabled": true
+                }
+            ]
+        },
+        {
+            "name": "probe-rs: attach (no flashing)",
+            "type": "probe-rs-debug",
+            // Full path, so it works even when VS Code was started before
+            // probe-rs was added to the PATH.
+            "runtimeExecutable": "${env:USERPROFILE}\\.cargo\\bin\\probe-rs.exe",
+            "request": "attach",
+            "cwd": "${workspaceFolder}",
+            "chip": "STM32F103C8",
+            "coreConfigs": [
+                {
+                    "coreIndex": 0,
+                    "programBinary": "${workspaceFolder}/target/thumbv7m-none-eabi/release/button-blinky",
+                    "rttEnabled": true
+                }
+            ]
+        }
+    ]
+}

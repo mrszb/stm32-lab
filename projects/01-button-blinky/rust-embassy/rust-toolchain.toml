@@ -1,0 +1,9 @@
+# rustup reads this file: it builds this folder with Rust 1.100.1 and
+# installs that version, the Cortex-M3 target and the components if they
+# are missing. The host (GNU on Windows) is rustup's default host, set when
+# rustup was installed; it is not named here, so the file also works on
+# Linux and macOS.
+[toolchain]
+channel = "1.100.1"
+targets = ["thumbv7m-none-eabi"]
+components = ["rustfmt", "clippy"]

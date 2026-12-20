@@ -1,0 +1,24 @@
+{
+    // rust-analyzer checks this crate for the Cortex-M3 only. Without this
+    // it would also try the PC target and report a missing std / panic handler.
+    "rust-analyzer.cargo.target": "thumbv7m-none-eabi",
+    "rust-analyzer.cargo.allTargets": false,
+    "rust-analyzer.check.allTargets": false,
+    "rust-analyzer.check.command": "clippy",
+
+    // Put rustup's cargo first on the PATH, for rust-analyzer and for the
+    // terminals and tasks of this window. It matters when another Rust
+    // install (for example Chocolatey's) is on the system PATH: that one
+    // has no thumbv7m-none-eabi target. Harmless otherwise.
+    "rust-analyzer.server.extraEnv": {
+        "PATH": "${env:USERPROFILE}\\.cargo\\bin;${env:PATH}"
+    },
+    "terminal.integrated.env.windows": {
+        "PATH": "${env:USERPROFILE}\\.cargo\\bin;${env:PATH}"
+    },
+
+    "editor.formatOnSave": true,
+    "[rust]": {
+        "editor.defaultFormatter": "rust-lang.rust-analyzer"
+    }
+}

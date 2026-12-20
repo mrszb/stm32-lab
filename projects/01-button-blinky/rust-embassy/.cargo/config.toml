@@ -1,0 +1,12 @@
+[build]
+# Always cross-compile for the Cortex-M3, so plain `cargo build` works.
+target = "thumbv7m-none-eabi"
+
+[target.thumbv7m-none-eabi]
+# `cargo run` hands the built .elf to probe-rs: flash over the ST-Link,
+# reset, then print the defmt log until Ctrl+C.
+runner = "probe-rs run --chip STM32F103C8"
+
+[env]
+# defmt log level compiled in: trace, debug, info, warn or error.
+DEFMT_LOG = "info"

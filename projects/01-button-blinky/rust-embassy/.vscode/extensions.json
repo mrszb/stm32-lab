@@ -1,0 +1,7 @@
+{
+    // VS Code offers to install these when the folder is opened.
+    "recommendations": [
+        "rust-lang.rust-analyzer",
+        "probe-rs.probe-rs-debugger"
+    ]
+}
